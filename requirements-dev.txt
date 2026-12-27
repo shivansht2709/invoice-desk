@@ -1,0 +1,6 @@
+# Extra tools for tests and for making the sample invoices
+-r requirements.txt
+pytest==9.2.0
+reportlab==5.2.0
+pymupdf==2.3
+pillow==13.0.0

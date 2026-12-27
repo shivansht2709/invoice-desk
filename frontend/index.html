@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice Desk</title>
+  <meta name="description" content="Reads vendor invoices, checks them against purchase orders and explains every decision.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232b4acb'/><path d='M9 16.5l5 5 9-11' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // Runs before the page is drawn, so dark mode never flashes white first.
+    // Uses the saved choice, or the computer's own setting the first time.
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem("theme"); } catch {}
+      document.documentElement.dataset.theme =
+        saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">Halden<b class="wide"> Manufacturing</b><span>Invoice Desk</span></a>
+    <nav aria-label="Main">
+      <a href="#/" data-nav="home">Process</a>
+      <a href="#/dashboard" data-nav="dashboard">Dashboard</a>
+      <a href="#/orders" data-nav="orders">Purchase orders</a>
+      <a href="#/vendors" data-nav="vendors">Vendors</a>
+    </nav>
+    <div class="topbar-end">
+      <button class="button quiet" id="open-samples" type="button">Samples</button>
+      <button class="button quiet" id="reset" type="button" aria-label="Reset demo data">Reset<span class="wide"> demo data</span></button>
+      <button class="theme" id="theme" type="button">
+        <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>
+      </button>
+      <button class="person" id="person" type="button"></button>
+    </div>
+  </header>
+  <div id="notices"></div>
+  <main id="view" tabindex="-1"></main>
+  <dialog id="name-dialog" aria-labelledby="name-title">
+    <form method="dialog">
+      <h2 id="name-title">What's your name?</h2>
+      <p class="soft">It's shown on the invoices you approve or reject. This isn't a login.</p>
+      <input type="text" id="name-input" maxlength="60" autocomplete="name" aria-label="Your name">
+      <div class="actions">
+        <button class="button" value="save">Save name</button>
+        <button class="button plain" value="skip" formnovalidate>Not now</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="samples-dialog" aria-labelledby="samples-title">
+    <div class="dialog-head">
+      <div><h2 id="samples-title">Sample invoices</h2>
+        <p class="soft">Pick one to run it through every check. If you've run it before, reset the demo data first, or it is treated as a duplicate.</p></div>
+      <form method="dialog"><button class="button quiet">Close</button></form>
+    </div>
+    <div id="samples"><p class="empty">Loading…</p></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
