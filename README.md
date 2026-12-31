@@ -99,7 +99,7 @@ tests/                  automated tests
 ## Settings
 
 Copy `.env.example` to `.env` for your computer. On Vercel, add the same names
-under Settings > Environment Variables.
+under Settings > Environment Variables. Vercel publishes every push to `main`.
 
 | Name | What it is |
 |---|---|
