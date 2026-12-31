@@ -113,7 +113,7 @@ Press **Reset demo data** first, then pick each one from **Samples** at the top.
 Without a reset, repeated samples are correctly rejected as duplicates.
 
 1. **Clean invoice**: approved.
-2. **Split PO, second bill**, then **third bill**: approved, then held. Show the
+2. **Split PO, second bill**, then **third bill**: approved, then held. Open the
    Purchase orders page in between.
 3. **Disguised duplicate**: rejected.
 4. **Scan with no PO number**: held with a suggestion. Approve it with a note.
